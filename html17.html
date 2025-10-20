@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official WT Elite Circuit 2025-2026 - Powered by KPNP</title>
+    <style>
+        /* Dark Mode Theme & Modern CSS */
+        :root {
+            --bg-primary: #121212; /* Deep Black/Dark Gray Background */
+            --bg-card: #1E1E1E;    /* Card/Table Background */
+            --wt-primary: #00ADB5; /* Teal Blue (Modern WT Primary Accent) */
+            --wt-accent: #FF5722;  /* Deep Orange/Red (High Contrast Accent) */
+            --text-light: #E0E0E0; /* Main Text Color */
+            --text-secondary: #AAAAAA; /* Secondary Text Color */
+            --font-main: 'Inter', 'Roboto', sans-serif;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header Design (Sharp and High Contrast with Logos) */
+        .header {
+            background-color: #000000; /* Pure Black Header */
+            color: white;
+            padding: 30px 0 20px 0; /* Adjusted padding for logos */
+            text-align: center;
+            border-bottom: 6px solid var(--wt-accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px; /* Space between logos and title */
+            margin-bottom: 15px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .header-top .logo {
+            height: 70px; /* Adjust as needed */
+            object-fit: contain;
+        }
+        
+        .header-top .logo-kpnp {
+            height: 40px; /* KPNP logo might be smaller */
+            object-fit: contain;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.6em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--wt-primary); /* Teal Accent on Title */
+            line-height: 1.1;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1.1em;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* Main Container & Layout */
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 50px auto;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 2em;
+            color: var(--wt-primary);
+            margin: 40px 0 25px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        /* Table Styling (Minimalist Grid) */
+        .competition-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px; /* Increased space between rows for modern look */
+            margin-bottom: 50px;
+        }
+
+        .competition-table thead th {
+            background-color: #000000;
+            color: var(--text-secondary);
+            padding: 18px 25px;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .competition-table thead th:first-child { border-radius: 6px 0 0 6px; }
+        .competition-table thead th:last-child { border-radius: 0 6px 6px 0; }
+
+        .competition-table td {
+            background-color: var(--bg-card);
+            padding: 20px 25px;
+            text-align: left;
+            border-left: 5px solid transparent; /* Highlight on hover */
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .competition-table tr:hover td {
+            background-color: #252525;
+            border-left-color: var(--wt-accent);
+        }
+        
+        /* Competition Name Column */
+        .competition-table tr td:first-child { 
+            font-weight: 700; 
+            color: var(--wt-primary); 
+            border-radius: 6px 0 0 6px; 
+            font-size: 1.05em;
+        }
+        .competition-table tr td:last-child { border-radius: 0 6px 6px 0; }
+        
+        /* Status Tags */
+        .tag-container { display: flex; gap: 10px; align-items: center; }
+        .status-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            line-height: 1;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .tag-confirmed { background-color: #388E3C; color: white; } /* Dark Green */
+        .tag-major-confirmed { background-color: var(--wt-accent); color: white; border: 1px solid white; } /* Orange/Red */
+        .tag-tentative { background-color: #FBC02D; color: #121212; } /* Amber/Black Text */
+        .tag-tbd { background-color: #555555; color: white; } /* Dark Gray */
+        
+        /* Ranking Info */
+        .g-level {
+            font-weight: 800;
+            color: var(--wt-accent);
+            font-size: 1.15em;
+        }
+
+        .ranking-detail {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            max-width: 250px;
+        }
+        
+        /* Highlight for TBD Dates */
+        .date-tbd-highlight {
+            font-weight: 700;
+            color: var(--wt-accent); /* Highlight TBD in orange/red */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            font-size: 0.9em;
+            border-top: 3px solid var(--wt-primary);
+        }
+        
+        .note-card {
+            background-color: #282828;
+            border-left: 6px solid var(--wt-primary);
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+        
+        .point-summary li {
+            background-color: #282828;
+            border-left: 4px solid var(--wt-accent);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-top">
+            <img src="logo_world_taekwondo.png" alt="World Taekwondo Logo" class="logo">
+            <h1>2025-2026 WT Elite Circuit</h1>
+        </div>
+        <p>Provisional Schedule of International Championships</p>
+    </div>
+
+    <div class="container">
+
+        <div class="note-card">
+            <strong>Schedule Status:</strong> All events are hosted in the <strong>Chisinau, MD</strong> hub. Dates marked <strong>TBD</strong> are currently under discussion by the respective Continental/National Unions and the WT Board.
+        </div>
+
+        <h2 class="section-heading">Global & World Championship Series</h2>
+
+        <table class="competition-table">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date Range</th>
+                    <th>Location & Status</th>
+                    <th>WT Classification & Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>International Fights Open</strong></td>
+                    <td>Nov 7 - 14, 2025</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-confirmed">CONFIRMED</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-2</span>
+                        <div class="ranking-detail">Mid-level World Ranking event (20 points for Gold).</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Cadet World Championship Taekwondo</strong></td>
+                    <td>Jan 3 - 6, 2026</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-major-confirmed">WORLD TITLE</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-10</span>
+                        <div class="ranking-detail">Critical for youth ranking (100 points for Gold).</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Junior World Championship Taekwondo</strong></td>
+                    <td class="date-tbd-highlight">DATE TBD</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-tbd">DATE PENDING</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-10</span>
+                        <div class="ranking-detail">Major international junior title (100 points for Gold).</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Senior World Championship Taekwondo</strong> (Biennial)</td>
+                    <td class="date-tbd-highlight">DATE TBD</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-tbd">DATE PENDING</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-14</span>
+                        <div class="ranking-detail">Highest ranking event (140 points for Gold).</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-heading">Continental & Regional Championships</h2>
+
+        <table class="competition-table">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date Range</th>
+                    <th>Location & Status</th>
+                    <th>WT Classification & Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><strong>Balkan Taekwondo Championship</strong></td>
+                    <td class="date-tbd-highlight">DATE TBD</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-tbd">DATE PENDING</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-1</span>
+                        <div class="ranking-detail">Regional Ranking Event (10 points).</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Asian Taekwondo Championship</strong></td>
+                    <td class="date-tbd-highlight">DATE TBD</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-tbd">DATE PENDING</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-4/G-6</span>
+                        <div class="ranking-detail">Continental Title Status (40-60 points).</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Central-Western Taekwondo Championship</strong></td>
+                    <td class="date-tbd-highlight">DATE TBD</td>
+                    <td>
+                        <div class="tag-container">
+                            <span class="status-tag tag-tbd">DATE PENDING</span>
+                            <span style="font-size: 0.9em; font-weight: 500; color: var(--text-secondary);">Chisinau, MD</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="g-level">G-1/G-2</span>
+                        <div class="ranking-detail">Regional development ranking (10-20 points).</div>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+        <h2 class="section-heading" style="border-bottom: none;">WT G-Classification Point Breakdown</h2>
+        <ul class="point-summary" style="list-style-type: none; padding: 0; margin-top: 15px; display: flex; flex-wrap: wrap; gap: 15px;">
+            <li style="flex: 1 1 25%;"><strong>G-1:</strong> 10 Points (Standard Open)</li>
+            <li style="flex: 1 1 25%;"><strong>G-2:</strong> 20 Points (International Open)</li>
+            <li style="flex: 1 1 25%;"><strong>G-4:</strong> 40 Points (Continental Min.)</li>
+            <li style="flex: 1 1 25%;"><strong>G-6:</strong> 60 Points (Grand Prix / Multi-Sport)</li>
+            <li style="flex: 1 1 25%;"><strong>G-10:</strong> 100 Points (World Youth)</li>
+            <li style="flex: 1 1 25%;"><strong>G-14:</strong> 140 Points (World Senior)</li>
+        </ul>
+
+    </div>
+
+    <div class="footer">
+        <p>Current Time of Generation: October 20, 2025.</p>
+        <p>&copy; 2025-2026 World Taekwondo Circuit. Please check official WT channels for final schedule updates.</p>
+    </div>
+
+</body>
+</html>
